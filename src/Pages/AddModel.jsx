@@ -62,8 +62,19 @@ const AddModel = () => {
         createdAt: new Date().toISOString(),
       };
 
-      // Axios POST with token in Authorization header
-     await axios.post("http://localhost:3000/api/models/add-model", finalData);
+  // Axios POST with token in Authorization header
+await axios.post(
+  "http://localhost:3000/api/models/add-model",
+  finalData,
+  {
+    headers: {
+      Authorization: `Bearer ${idToken}`,
+    },
+  }
+);
+
+
+
 
 
       toast.success("🚀 AI Model successfully deployed!");

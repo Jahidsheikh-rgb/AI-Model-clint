@@ -12,65 +12,51 @@ import MyModels from "../Pages/MyModels";
 import Forgetpass from "../Pages/Forgetpass";
 import ViewDetails from "../Pages/ViewDetails";
 import PurchaseModel from "../Pages/PurchaseModel";
-
-const Approuters=  createBrowserRouter([
-     {
-    path: "/",
-    element: <Layout />,
-     errorElement: <Errorpage />,
-    children: [
-      {
-        path: "/",
-        element: <Home />,
-      },
-      {
-        path: "add-model",
-        element: <AddModel/>
-        // <PrivateRoute>
-        //   <AddModel/>
-
-        // </PrivateRoute>
-  
-      },
-      {
-        path: "AllModel",
-        element: <AllModel/>,
-      },
-      {
-        path: "Login",
-        element: <Login/>,
-      },
-      {
-        path: "Register",
-        element: <Register/>,
-      },
-      {
-        path: "ModelPurchase",
-        element: <ModelPurchase/>,
-      },
-       {
-        path: "MyModels",
-        element: <MyModels/>,
-      },
-      {
-        path: "Forgetpass",
-        element: <Forgetpass/>,
-      },
-      {
-        path :"/AllModel/:id",
-        element: <ViewDetails/>
-      },
-      {
-        path :"PurchaseModel",
-        element: <PurchaseModel/>,
-      }
-      
-      
+import EditModel from "../Pages/EditModel";
+import { Navigate } from "react-router-dom";
 
 
-],
-},
+const Approuters = (currentUser) =>
+  createBrowserRouter([
+    {
+      path: "/",
+      element: <Layout />,
+      errorElement: <Errorpage />,
+      children: [
+        { path: "/",
+           element: <Home /> },
+        { path: "add-model", 
+          element: currentUser? <AddModel /> : <Navigate to="/Login" /> },
+        { path: "AllModel", 
+          element: <AllModel /> },
+        { path: "Login",
+           element: <Login /> },
+        { path: "Register",
+           element: <Register /> },
 
+           
+        { path: "/ModelPurchase/:email?", element: <ModelPurchase /> },
 
-]);
+        {
+          path: "/MyModels",
+          element: <MyModels 
+          user={currentUser} />, 
+          
+        },
+
+        { path: "Forgetpass", 
+          element: <Forgetpass /> },
+        { path: "/AllModel/:id",
+           element: <ViewDetails
+            user={currentUser} /> },
+        { path: "PurchaseModel", 
+          element: <PurchaseModel /> },
+
+          
+          { path: "/edit/:id", 
+          element: <EditModel/> },
+      ],
+    },
+  ]);
+
 export default Approuters;

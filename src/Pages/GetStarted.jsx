@@ -1,7 +1,12 @@
-import React, { useState } from 'react';
+import React, { useContext, useState } from 'react';
 import { ArrowRight, Zap, Shield, Cpu, Sparkles } from 'lucide-react';
+import { AuthContext } from '../Provider/Provider';
+import { useNavigate } from 'react-router';
 
 const GetStarted = () => {
+
+   const { user } = useContext(AuthContext);
+    const navigate = useNavigate();
   const [hoveredFeature, setHoveredFeature] = useState(null);
 
   const features = [
@@ -13,8 +18,7 @@ const GetStarted = () => {
   return (
     <section className="relative w-full min-h-[600px] flex items-center justify-center overflow-hidden bg-slate-950 py-20 font-sans">
       
-      {/* --- Ambient Background Effects --- */}
-      {/* Large glowing blob top left */}
+      
       <div className="absolute top-0 left-0 w-[500px] h-[500px] bg-blue-600/20 rounded-full blur-[120px] -translate-x-1/2 -translate-y-1/2 pointer-events-none" />
       {/* Large glowing blob bottom right */}
       <div className="absolute bottom-0 right-0 w-[500px] h-[500px] bg-purple-600/20 rounded-full blur-[120px] translate-x-1/2 translate-y-1/2 pointer-events-none" />
@@ -46,13 +50,27 @@ const GetStarted = () => {
             </p>
 
             <div className="flex flex-col sm:flex-row items-center gap-4 justify-center lg:justify-start">
-              <button className="group relative w-full sm:w-auto px-8 py-4 bg-white text-slate-950 font-bold rounded-xl overflow-hidden transition-all hover:scale-105 hover:shadow-[0_0_40px_-10px_rgba(255,255,255,0.5)]">
+              {user?.email ? (
+              <button 
+               onClick={() => navigate("/AllModel")}
+              className="group relative w-full sm:w-auto px-8 py-4 bg-white text-slate-950 font-bold rounded-xl overflow-hidden transition-all hover:scale-105 hover:shadow-[0_0_40px_-10px_rgba(255,255,255,0.5)]">
+                <div className="absolute inset-0 bg-gradient-to-r from-blue-100 to-purple-100 opacity-0 group-hover:opacity-100 transition-opacity" />
+                <span className="relative flex items-center justify-center gap-2">
+                  Get Started Free
+                  <ArrowRight className="w-5 h-5 transition-transform group-hover:translate-x-1" />
+                </span>
+              </button>):(
+                <button 
+                 onClick={() => navigate("/Login")}
+                className="group relative w-full sm:w-auto px-8 py-4 bg-white text-slate-950 font-bold rounded-xl overflow-hidden transition-all hover:scale-105 hover:shadow-[0_0_40px_-10px_rgba(255,255,255,0.5)]">
                 <div className="absolute inset-0 bg-gradient-to-r from-blue-100 to-purple-100 opacity-0 group-hover:opacity-100 transition-opacity" />
                 <span className="relative flex items-center justify-center gap-2">
                   Get Started Free
                   <ArrowRight className="w-5 h-5 transition-transform group-hover:translate-x-1" />
                 </span>
               </button>
+
+              )};
               
               {/* <button className="w-full sm:w-auto px-8 py-4 text-white font-medium rounded-xl border border-slate-700 hover:bg-slate-800 transition-colors flex items-center justify-center gap-2">
                 Log In
@@ -155,4 +173,4 @@ const GetStarted = () => {
   );
 };
 
-export default GetStarted;
+export default GetStarted; 
